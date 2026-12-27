@@ -19,7 +19,7 @@ let problems;
 function read(lang, section, name) {
     const file = `content/${lang}/${section}/${name}.md`;
     if (!existsSync(file)) return null;
-    const match = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    const match = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').match(/^\uFEFF?---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n([\s\S]*))?$/);
     const meta = Object.fromEntries((match?.[1] ?? '').split('\n').map(line => line.match(/^(\w+):\s*(.+)$/)?.slice(1)).filter(Boolean));
     if (!meta.title || !meta.description) problems.push(`${file}: Oben fehlen title oder description.`);
     return {file, title: meta.title ?? name, description: meta.description ?? '', body: match?.[2] ?? ''};
