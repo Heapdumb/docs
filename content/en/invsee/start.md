@@ -3,4 +3,4 @@ title: Getting started
 description: Install invsee and start spying on inventories!
 ---
 > [!NOTE]
-> Invsee ist noch in Arbeit. Die Anleitung kommt mit der ersten Version.
+> Invsee is still in development. The documentation releases with the first version of the plugin.
