@@ -11,12 +11,22 @@ export default {
         {
             id: 'pactsmp',
             name: 'PactSMP',
-            versions: 'PactSMP', // Name auf der Homepage, von dort kommt die aktuelle Version (optional)
+            versions: 'PactSMP',
             text: {
                 en: 'Everyone starts with a pact: one power, one curse. Defeat a player and you steal theirs.',
                 de: 'Jeder startet mit einem Pakt aus Kraft und Nachteil. Besiegst du jemanden, stiehlst du seinen.',
             },
             pages: ['start', 'pacts', 'stealing', 'commands', 'config', 'texts', 'questions', 'versions'],
+        },
+        {
+            id: 'invsee',
+            name: 'Invsee',
+            versions: 'Invsee',
+            text: {
+                en: 'Spy on and modify the inventory of every player on your server!',
+                de: 'Durchsuche und bearbeite das Inventar von jedem Spieler auf deinem Server!',
+            },
+            pages: ['start'],
         },
         {
             id: 'help',
@@ -27,5 +37,6 @@ export default {
             },
             pages: ['install', 'support'],
         },
+
     ],
 };
