@@ -1,10 +1,10 @@
 // Aufbau der Doku. Neues Projekt: einen Block kopieren, eintragen und die Texte in
 // content/en/<id>/ und content/de/<id>/ anlegen. Die Reihenfolge hier ist die im Menü.
 export default {
-    url: 'https://heapdumb.github.io/docs/', // Adresse der fertigen Seite, mit / am Ende
+    url: 'https://docs.heapdumb.de/', // Adresse der fertigen Seite, mit / am Ende
     repo: 'https://github.com/Heapdumb/docs',
-    branch: 'main',
-    homepage: 'https://heapdumb.github.io/heapdumb_homepage/',
+    branch: 'master',
+    homepage: 'https://heapdumb.de/',
     discord: 'https://discord.gg/VXWcBRu4Sj',
 
     sections: [

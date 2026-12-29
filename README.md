@@ -1,6 +1,6 @@
 # Heapdumb Docs
 
-Die Doku zu allen Heapdumb-Plugins: https://heapdumb.github.io/docs/
+Die Doku zu allen Heapdumb-Plugins: https://docs.heapdumb.de/
 
 ## Text ändern
 
