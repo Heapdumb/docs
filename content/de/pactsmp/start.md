@@ -12,7 +12,7 @@ description: PactSMP installieren und sehen, was beim ersten Spieler passiert.
 
 ## Installieren
 
-1. Hol dir die `.jar` auf der [Projektseite von PactSMP](https://heapdumb.de/projects.html#pactsmp).
+1. Hol dir die `.jar`. Einen öffentlichen Download gibt es noch nicht. Sobald es ihn gibt, erfährst du es auf unserem [Discord](https://discord.gg/VXWcBRu4Sj).
 2. Leg sie in den Ordner `plugins` und starte den Server neu.
 3. Gib im Spiel `/pact` ein. Öffnet sich ein Menü, läuft alles.
 

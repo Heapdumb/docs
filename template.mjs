@@ -31,7 +31,8 @@ function shell(c, {url, title, description, other, body, css = '', root}) {
     const {site, lang, relative, urlOf, pick} = c, w = WORDS[lang], to = target => root ? root + target : relative(url, target);
     const languages = other === undefined ? '' : `<link rel="canonical" href="${site.url}${url}">
 <link rel="alternate" hreflang="${lang}" href="${site.url}${url}"><link rel="alternate" hreflang="${lang === 'en' ? 'de' : 'en'}" href="${site.url}${other}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${url}">`;
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${url}">
+<meta property="og:site_name" content="Heapdumb"><meta property="og:type" content="website"><meta property="og:image" content="${site.homepage}preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
     const menu = site.sections.map(section => {
         const pages = c.pages.filter(p => p.section === section), here = pages.some(p => p.url === url);
         return `<details${here || section.id === 'help' || site.sections.length < 4 ? ' open' : ''}><summary>${esc(pick(section.name, lang))}${section.versions ? `<small data-version="${esc(section.versions)}"></small>` : ''}</summary><ul>${

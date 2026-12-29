@@ -116,6 +116,7 @@ function build() {
     }
     write('404.html', notFound(context('en')));
     write('.nojekyll', '');
+    write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
     write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...LANGS.map(lang => urlOf(lang)), ...pages.map(p => p.url)].map(url => `<url><loc>${site.url}${url}</loc></url>`).join('\n')}\n</urlset>\n`);
     console.log(`Fertig: ${pages.length} Seiten in dist/`);
     return true;

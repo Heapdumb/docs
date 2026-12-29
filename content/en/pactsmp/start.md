@@ -12,7 +12,7 @@ description: Install PactSMP and see what happens when the first player joins.
 
 ## Install
 
-1. Get the `.jar` from the [PactSMP project page](https://heapdumb.de/projects.html#pactsmp).
+1. Get the `.jar`. There is no public download yet. We will announce it on our [Discord](https://discord.gg/VXWcBRu4Sj).
 2. Put it into the `plugins` folder and restart the server.
 3. Type `/pact` in the game. If a menu opens, everything works.
 
