@@ -16,16 +16,19 @@ const WORDS = {
         toc: 'On this page', previous: 'Previous', next: 'Next', edit: 'Edit this page on GitHub', copy: 'Copy', copied: 'Copied', anchor: 'Link to this section', none: 'Nothing found for', failed: 'Search is not available right now.',
         intro: 'Everything you need to run our plugins on your server.', power: 'Power', curse: 'Curse', versionsLink: 'All versions on our homepage', untranslated: '',
         missing: 'This page does not exist', missingText: 'It may have moved. Try the search or go back to the start.', home: 'To the docs',
-        ask: 'Still stuck?', askLink: 'Ask on our Discord', foot: 'Heapdumb. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', view: 'View',
+        ask: 'Still stuck?', askLink: 'Ask on our Discord', foot: 'Heapdumb. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', view: 'View', imprint: 'Legal notice', privacy: 'Privacy',
     },
     de: {
         docs: 'Doku', search: 'Suchen', searchLong: 'Doku durchsuchen', menu: 'Menü', homepage: 'Homepage', theme: 'Zwischen hell und dunkel wechseln', other: 'English', skip: 'Zum Inhalt',
         toc: 'Auf dieser Seite', previous: 'Zurück', next: 'Weiter', edit: 'Diese Seite auf GitHub bearbeiten', copy: 'Kopieren', copied: 'Kopiert', anchor: 'Link zu diesem Abschnitt', none: 'Nichts gefunden für', failed: 'Die Suche geht gerade nicht.',
         intro: 'Alles, was du brauchst, um unsere Plugins auf deinem Server zu benutzen.', power: 'Kraft', curse: 'Nachteil', versionsLink: 'Alle Versionen auf unserer Homepage', untranslated: 'Diese Seite gibt es noch nicht auf Deutsch.',
         missing: '', missingText: '', home: '',
-        ask: 'Kommst du nicht weiter?', askLink: 'Frag auf unserem Discord', foot: 'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.', view: 'Ansehen',
+        ask: 'Kommst du nicht weiter?', askLink: 'Frag auf unserem Discord', foot: 'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.', view: 'Ansehen', imprint: 'Impressum', privacy: 'Datenschutz',
     },
 };
+
+// Beides steht auf der Homepage, dort in derselben Sprache
+const legal = (site, lang) => `<p class="small legal"><a href="${site.homepage}impressum.html?lang=${lang}">${WORDS[lang].imprint}</a><a href="${site.homepage}datenschutz.html?lang=${lang}">${WORDS[lang].privacy}</a></p>`;
 
 function shell(c, {url, title, description, other, body, css = '', root}) {
     const {site, lang, relative, urlOf, pick} = c, w = WORDS[lang], to = target => root ? root + target : relative(url, target);
@@ -84,7 +87,7 @@ ${p.translated ? '' : `<aside class="box note">${icons.note}<div><p>${w.untransl
 <div class="text"${p.translated ? '' : ' lang="en"'}>${p.html}</div>
 </article>
 <footer><div class="steps">${step(previous, 'previous', w.previous)}${step(next, 'next', w.next)}</div>
-<p>${w.ask} <a href="${site.discord}">${w.askLink}</a></p><p><a href="${site.repo}/edit/${site.branch}/${p.file}">${w.edit}</a></p><p class="small">${w.foot}</p></footer></main>
+<p>${w.ask} <a href="${site.discord}">${w.askLink}</a></p><p><a href="${site.repo}/edit/${site.branch}/${p.file}">${w.edit}</a></p><p class="small">${w.foot}</p>${legal(site, lang)}</footer></main>
 ${parts.length > 1 ? `<nav class="toc" aria-label="${w.toc}"><b>${w.toc}</b><ul>${parts.map(h => `<li class="d${h.depth}"><a href="#${h.id}">${esc(h.title)}</a></li>`).join('')}</ul></nav>` : ''}`,
     });
 }
@@ -98,7 +101,7 @@ export function landing(c) {
 <button class="search big" id="ui-search-big" type="button">${search}<span>${w.searchLong}</span></button>
 ${site.sections.map(section => `<section><div><h2>${esc(pick(section.name, lang))}${section.versions ? `<small data-version="${esc(section.versions)}"></small>` : ''}</h2><p>${esc(pick(section.text, lang))}</p></div>
 <ul>${c.pages.filter(p => p.section === section).map(p => `<li><a href="${relative(url, p.url)}"><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join('')}</ul></section>`).join('\n')}
-<footer><p>${w.ask} <a href="${site.discord}">${w.askLink}</a></p><p class="small">${w.foot}</p></footer></main>`,
+<footer><p>${w.ask} <a href="${site.discord}">${w.askLink}</a></p><p class="small">${w.foot}</p>${legal(site, lang)}</footer></main>`,
     });
 }
 
