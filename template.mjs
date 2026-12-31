@@ -28,7 +28,7 @@ const WORDS = {
 };
 
 // Beides steht auf der Homepage, dort in derselben Sprache
-const legal = (site, lang) => `<p class="small legal"><a href="${site.homepage}impressum.html?lang=${lang}">${WORDS[lang].imprint}</a><a href="${site.homepage}datenschutz.html?lang=${lang}">${WORDS[lang].privacy}</a></p>`;
+const legal = (site, lang) => `<p class="small legal"><a href="${site.homepage}impressum?lang=${lang}">${WORDS[lang].imprint}</a><a href="${site.homepage}datenschutz?lang=${lang}">${WORDS[lang].privacy}</a></p>`;
 
 function shell(c, {url, title, description, other, body, css = '', root}) {
     const {site, lang, relative, urlOf, pick} = c, w = WORDS[lang], to = target => root ? root + target : relative(url, target);

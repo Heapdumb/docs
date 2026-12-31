@@ -34,7 +34,7 @@ const blocks = {
         const {symbol = '', color = '#FFFFFF', name = '', power = '', curse = ''} = Object.fromEntries(text.split('\n').map(line => line.match(/^(\w+):\s*(.+)$/)?.slice(1)).filter(Boolean));
         return `<div class="pact"><span class="symbol" style="color:${esc(color)}" aria-hidden="true">${esc(symbol)}&#xFE0E;</span><div><p><span class="plus">${words.power}</span>${esc(power)}</p><p><span class="minus">${words.curse}</span>${esc(curse)}</p></div></div>\n`;
     },
-    versions: (text, words) => `<div class="versions" data-versions="${esc(text.trim())}"><p><a href="${site.homepage}projects.html#${slugify(text)}">${words.versionsLink}</a></p></div>\n`,
+    versions: (text, words) => `<div class="versions" data-versions="${esc(text.trim())}"><p><a href="${site.homepage}projects#${slugify(text)}">${words.versionsLink}</a></p></div>\n`,
 };
 
 function render(entry, words) {
