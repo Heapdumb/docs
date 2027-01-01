@@ -109,5 +109,5 @@ ${site.sections.map(section => `<section><div><h2>${esc(pick(section.name, lang)
 export function notFound(c) {
     const w = WORDS.en;
     return shell(c, {url: '404', root: new URL(c.site.url).pathname, title: `${w.missing} · Heapdumb Docs`, description: w.missingText,
-        body: `<main id="ui-content"><h1>${w.missing}</h1><p class="lead">${w.missingText}</p><p><a href="${new URL(c.site.url).pathname}">${w.home}</a></p></main>`});
+        body: `<main id="ui-content"><img src="${new URL(c.site.url).pathname}assets/confused.svg" alt="" width="200" height="203"><h1>${w.missing}</h1><p class="lead">${w.missingText}</p><p><a href="${new URL(c.site.url).pathname}">${w.home}</a></p></main>`});
 }
