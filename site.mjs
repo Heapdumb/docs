@@ -26,7 +26,17 @@ export default {
                 en: 'Spy on and modify the inventory of every player on your server!',
                 de: 'Durchsuche und bearbeite das Inventar von jedem Spieler auf deinem Server!',
             },
-            pages: ['start'],
+            pages: ['start', 'commands', 'config', 'versions'],
+        },
+        {
+            id: 'essentials',
+            name: 'Server-Essentials',
+            versions: 'Server-Essentials',
+            text: {
+                en: 'The fundamentals almost every server needs: fly, heal, game modes, weather and private messages.',
+                de: 'Die Grundlagen, die fast jeder Server braucht: Fliegen, Heilen, Spielmodus, Wetter und private Nachrichten.',
+            },
+            pages: ['start', 'commands', 'config', 'versions'],
         },
         {
             id: 'help',
